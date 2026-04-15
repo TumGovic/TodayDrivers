@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <IsKernelModeToolset>true</IsKernelModeToolset>
+    <IsUserModeToolset>false</IsUserModeToolset>
+    <IsDriverAppToolset>false</IsDriverAppToolset>
+    <UseNativeEnvironment>true</UseNativeEnvironment>
+    <DDKPlatform Condition="'$(DDKPlatform)' == '' and '$(Platform)' == 'x64'">x64</DDKPlatform>
+    <PlatformToolsetShortName Condition="'$(PlatformToolsetShortName)' == ''">Windows Kernel Mode Driver 10.0</PlatformToolsetShortName>
+    <WDKBuildFolder Condition="'$(WDKBuildFolder)' == ''">$(WindowsTargetPlatformVersion)</WDKBuildFolder>
+    <VCTargetsPath>$(CurrentVCTargetsPath)</VCTargetsPath>
+  </PropertyGroup>
+
+  <Import Project="$(CurrentVCTargetsPath)Microsoft.Cpp.MSVC.Toolset.x64.props" />
+  <Import Project="$(_PlatformFolder)Platform.Common.props" />
+  <Import Project="$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.Default.props" Condition="Exists('$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.Default.props')" />
+  <Import Project="$(WDKContentRoot)DesignTime\CommonConfiguration\Neutral\WDK\$(WindowsTargetPlatformVersion)\WDK.props" Condition="Exists('$(WDKContentRoot)DesignTime\CommonConfiguration\Neutral\WDK\$(WindowsTargetPlatformVersion)\WDK.props')" />
+  <Import Project="$(WDKContentRoot)build\$(WDKBuildFolder)\x64\WindowsKernelModeDriver\WDK.x64.WindowsKernelModeDriver.props" Condition="Exists('$(WDKContentRoot)build\$(WDKBuildFolder)\x64\WindowsKernelModeDriver\WDK.x64.WindowsKernelModeDriver.props')" />
+  <Import Project="$(WDKContentRoot)build\$(WDKBuildFolder)\x64\ImportAfter\WDK.x64.WindowsKernelModeDriver.Platform.props" Condition="Exists('$(WDKContentRoot)build\$(WDKBuildFolder)\x64\ImportAfter\WDK.x64.WindowsKernelModeDriver.Platform.props')" />
+</Project>

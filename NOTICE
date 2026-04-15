@@ -1,0 +1,11 @@
+TodayDrivers
+
+This distribution contains an extracted prototype of the native Windows
+driver and policy stack originally developed for TodayClient.
+
+The names TodayClient, TodayWfp, TodayPolicySvc, and related identifiers
+are retained in the source tree and documentation to preserve historical
+provenance and technical context of this extraction.
+
+This NOTICE file is provided for attribution purposes only and does not
+modify the terms of the Apache License, Version 2.0.

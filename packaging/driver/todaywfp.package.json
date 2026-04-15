@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "serviceName": "TodayWfp",
+  "displayName": "TodayClient WFP Callout Driver",
+  "binaryName": "todaywfp.sys",
+  "infName": "todaywfp.inf",
+  "catalogName": "todaywfp.cat",
+  "certificateSubject": "CN=TodayClient Test Driver",
+  "guids": {
+    "provider": "5c103f49-5063-4f90-90ac-5b505b662e65",
+    "sublayer": "3a29d010-59e2-4960-826b-433c2c248c9f",
+    "authConnectV4Callout": "8d9f7603-3483-44f9-96c0-80fb194ae428",
+    "authConnectV6Callout": "7526b85e-4a63-4d5c-9970-2cac7aa5c28f",
+    "controlDevice": "3ef6aaae-0998-4562-ba8e-4c522cb6d4c3"
+  },
+  "layers": [
+    "FWPM_LAYER_ALE_AUTH_CONNECT_V4",
+    "FWPM_LAYER_ALE_AUTH_CONNECT_V6"
+  ]
+}

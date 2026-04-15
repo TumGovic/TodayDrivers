@@ -1,0 +1,24 @@
+# Local build outputs
+native/today-policy-svc/target/
+native/today-redir/target/
+native/todaywfp/build/
+packaging/driver/out/
+
+# Local WDK payloads
+native/todaywfp/third_party/nuget/
+
+# Local dev certificates
+packaging/driver/certs/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# Editor / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(TodayWdkNativeProps)" Condition="'$(TodayWdkNativeProps)' != '' and Exists('$(TodayWdkNativeProps)')" />
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{83E2DB08-6A32-447A-B22A-5F0F5FD4157A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>todaywfp</RootNamespace>
+    <ProjectName>todaywfp</ProjectName>
+    <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == ''">10.0.26100.0</WindowsTargetPlatformVersion>
+    <TodayWfpInitProfile Condition="'$(TodayWfpInitProfile)' == ''">full</TodayWfpInitProfile>
+    <TodayWfpEnableControlDevice Condition="'$(TodayWfpEnableControlDevice)' == ''">1</TodayWfpEnableControlDevice>
+    <TodayWfpEnableRuntimeCallouts Condition="'$(TodayWfpEnableRuntimeCallouts)' == ''">1</TodayWfpEnableRuntimeCallouts>
+    <TodayWfpEnableBfeSubscription Condition="'$(TodayWfpEnableBfeSubscription)' == ''">1</TodayWfpEnableBfeSubscription>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TodayWfpInitProfile)'=='bare'">
+    <TodayWfpEnableControlDevice>0</TodayWfpEnableControlDevice>
+    <TodayWfpEnableRuntimeCallouts>0</TodayWfpEnableRuntimeCallouts>
+    <TodayWfpEnableBfeSubscription>0</TodayWfpEnableBfeSubscription>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TodayWfpInitProfile)'=='minimal'">
+    <TodayWfpEnableControlDevice>1</TodayWfpEnableControlDevice>
+    <TodayWfpEnableRuntimeCallouts>0</TodayWfpEnableRuntimeCallouts>
+    <TodayWfpEnableBfeSubscription>0</TodayWfpEnableBfeSubscription>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TodayWfpInitProfile)'=='runtime-only'">
+    <TodayWfpEnableControlDevice>1</TodayWfpEnableControlDevice>
+    <TodayWfpEnableRuntimeCallouts>1</TodayWfpEnableRuntimeCallouts>
+    <TodayWfpEnableBfeSubscription>0</TodayWfpEnableBfeSubscription>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TodayWfpInitProfile)'=='subscribe-only'">
+    <TodayWfpEnableControlDevice>1</TodayWfpEnableControlDevice>
+    <TodayWfpEnableRuntimeCallouts>0</TodayWfpEnableRuntimeCallouts>
+    <TodayWfpEnableBfeSubscription>1</TodayWfpEnableBfeSubscription>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Driver</ConfigurationType>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <DriverType>WDM</DriverType>
+    <DriverTargetPlatform>Desktop</DriverTargetPlatform>
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Driver</ConfigurationType>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <DriverType>WDM</DriverType>
+    <DriverTargetPlatform>Desktop</DriverTargetPlatform>
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <ImportGroup Label="ExtensionSettings" />
+
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <PropertyGroup Label="UserMacros" />
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(MSBuildThisFileDirectory)build\debug\x64\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)build\debug\x64\obj\</IntDir>
+    <TargetName>todaywfp</TargetName>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <EnableTestSign>false</EnableTestSign>
+    <SignMode>Off</SignMode>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(MSBuildThisFileDirectory)build\release\x64\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)build\release\x64\obj\</IntDir>
+    <TargetName>todaywfp</TargetName>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <EnableTestSign>false</EnableTestSign>
+    <SignMode>Off</SignMode>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>TODAY_WFP_ENABLE_CONTROL_DEVICE=$(TodayWfpEnableControlDevice);TODAY_WFP_ENABLE_RUNTIME_CALLOUTS=$(TodayWfpEnableRuntimeCallouts);TODAY_WFP_ENABLE_BFE_SUBSCRIPTION=$(TodayWfpEnableBfeSubscription);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>fwpkclnt.lib;netio.lib;ndis.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="src\todaywfp.c" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="include\todaywfp_guids.h" />
+    <ClInclude Include="include\todaywfp_ioctl.h" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="assets\todaywfp.inf" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

@@ -1,0 +1,47 @@
+[Version]
+Signature = "$WINDOWS NT$"
+Class = System
+ClassGuid = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider = %TodayClient%
+DriverVer = 04/05/2026,0.1.0.0
+CatalogFile = todaywfp.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+todaywfp.sys = 1
+
+[DefaultInstall]
+CopyFiles = DriverCopyFiles
+
+[DefaultInstall.Services]
+AddService = TodayWfp,0x00000002,TodayWfp_ServiceInstall
+
+[DefaultUninstall]
+DelFiles = DriverCopyFiles
+
+[DefaultUninstall.Services]
+DelService = TodayWfp,0x00000200
+
+[DriverCopyFiles]
+todaywfp.sys
+
+[TodayWfp_ServiceInstall]
+DisplayName = %TodayWfpDisplayName%
+Description = %TodayWfpDescription%
+ServiceType = 1
+StartType = 3
+ErrorControl = 1
+ServiceBinary = %12%\\todaywfp.sys
+LoadOrderGroup = NDIS
+
+[Strings]
+TodayClient = "TodayClient"
+DiskName = "TodayClient WFP Driver Install Disk"
+TodayWfpDisplayName = "TodayClient WFP Callout Driver"
+TodayWfpDescription = "Kernel-mode WFP callout driver for TodayClient policy mode"
